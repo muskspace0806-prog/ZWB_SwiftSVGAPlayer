@@ -53,7 +53,7 @@ Add the package in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/muskspace0806-prog/ZWB_SwiftSVGAPlayer.git", from: "1.0.15")
+    .package(url: "https://github.com/muskspace0806-prog/ZWB_SwiftSVGAPlayer.git", from: "1.0.16")
 ]
 ```
 
@@ -62,7 +62,7 @@ Or add the repository URL in Xcode with File -> Add Package Dependencies.
 ### CocoaPods
 
 ```ruby
-pod 'ZWB_SwiftSVGAPlayer', '~> 1.0.15'
+pod 'ZWB_SwiftSVGAPlayer', '~> 1.0.16'
 ```
 
 ---
@@ -164,6 +164,15 @@ let text = NSAttributedString(
     attributes: [.foregroundColor: UIColor.red]
 )
 player.setText(text, forKey: "nickname")
+
+// Paragraph style controls horizontal alignment. Vertical alignment defaults to .top.
+let paragraph = NSMutableParagraphStyle()
+paragraph.alignment = .center
+let centeredText = NSAttributedString(string: "8742593", attributes: [
+    .font: UIFont.systemFont(ofSize: 20),
+    .paragraphStyle: paragraph
+])
+player.setText(centeredText, forKey: "sTxt1", verticalAlignment: .center)
 ```
 
 Hide a sprite:

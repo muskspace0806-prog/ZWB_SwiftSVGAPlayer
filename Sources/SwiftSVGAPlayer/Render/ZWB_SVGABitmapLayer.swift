@@ -12,6 +12,8 @@ final class SVGABitmapLayer: CALayer {
     private var originalImage: UIImage?
     private var dynamicImageOptions: SVGADynamicImageOptions?
     private var textLayer: CATextLayer?
+    /// 当前动态文字在素材位内的垂直对齐方式。
+    private var textVerticalAlignment: SVGATextVerticalAlignment = .top
     private var drawingBlock: SVGADrawingBlock?
     private var drawingLayer: CALayer?
     var isDynamicHidden: Bool = false
@@ -73,6 +75,7 @@ final class SVGABitmapLayer: CALayer {
             self.mask = nil
         }
         applyDynamicImageOptions()
+        updateTextLayerFrame()
 
         CATransaction.commit()
     }
@@ -85,17 +88,49 @@ final class SVGABitmapLayer: CALayer {
         contents = (image ?? originalImage)?.cgImage
     }
 
-    func setDynamicText(_ text: NSAttributedString?) {
+    /// 按调用方指定的垂直对齐方式创建动态文字图层。
+    func setDynamicText(_ text: NSAttributedString?, verticalAlignment: SVGATextVerticalAlignment = .top) {
         textLayer?.removeFromSuperlayer()
         textLayer = nil
         guard let text = text else { return }
+        textVerticalAlignment = verticalAlignment
         let tl = CATextLayer()
         tl.isWrapped      = true
         tl.contentsScale  = UIScreen.main.scale
+        // 将富文本段落的水平对齐同步到文字图层，避免动态文字按默认自然方向绘制。
+        if text.length > 0,
+           let paragraph = text.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle {
+            switch paragraph.alignment {
+            case .left: tl.alignmentMode = .left
+            case .center: tl.alignmentMode = .center
+            case .right: tl.alignmentMode = .right
+            case .justified: tl.alignmentMode = .justified
+            default: tl.alignmentMode = .natural
+            }
+        }
         tl.string         = text
         tl.frame          = bounds
         addSublayer(tl)
         textLayer = tl
+        updateTextLayerFrame()
+    }
+
+    /// 按文字实际排版高度在素材位内定位，不改变素材位自身的动画变换。
+    private func updateTextLayerFrame() {
+        guard let textLayer = textLayer else { return }
+        guard textVerticalAlignment == .center,
+              let text = textLayer.string as? NSAttributedString,
+              bounds.width > 0, bounds.height > 0 else {
+            textLayer.frame = bounds
+            return
+        }
+        let textHeight = ceil(text.boundingRect(
+            with: CGSize(width: bounds.width, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            context: nil
+        ).height)
+        let top = max(0, (bounds.height - textHeight) / 2)
+        textLayer.frame = CGRect(x: 0, y: top, width: bounds.width, height: bounds.height - top)
     }
 
     func setDrawingBlock(_ block: SVGADrawingBlock?) {
@@ -119,7 +154,7 @@ final class SVGABitmapLayer: CALayer {
 
     override func layoutSublayers() {
         super.layoutSublayers()
-        textLayer?.frame = bounds
+        updateTextLayerFrame()
     }
 
     func clearDynamic() {

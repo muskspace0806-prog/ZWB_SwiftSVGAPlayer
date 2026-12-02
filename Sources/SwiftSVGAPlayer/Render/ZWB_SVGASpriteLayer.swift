@@ -77,7 +77,8 @@ final class SVGASpriteLayer: CALayer {
                 switch item {
                 case .image(let img):  bl.setDynamicImage(img)
                 case .imageWithOptions(let img, let options): bl.setDynamicImage(img, options: options)
-                case .text(let attr):  bl.setDynamicText(attr)
+                case .text(let attr, let verticalAlignment):
+                    bl.setDynamicText(attr, verticalAlignment: verticalAlignment)
                 case .hidden:          bl.isDynamicHidden = true
                 case .drawing(let block): bl.setDrawingBlock(block)
                 case .imageURL: break

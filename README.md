@@ -56,7 +56,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/muskspace0806-prog/ZWB_SwiftSVGAPlayer.git", from: "1.0.15")
+    .package(url: "https://github.com/muskspace0806-prog/ZWB_SwiftSVGAPlayer.git", from: "1.0.16")
 ]
 ```
 
@@ -65,7 +65,7 @@ dependencies: [
 ### CocoaPods
 
 ```ruby
-pod 'ZWB_SwiftSVGAPlayer', '~> 1.0.15'
+pod 'ZWB_SwiftSVGAPlayer', '~> 1.0.16'
 ```
 
 ---
@@ -249,6 +249,15 @@ player.setImage(UIImage(named: "avatar"), forKey: "avatar", options: imageOption
 // 富文本
 let attr = NSAttributedString(string: "Hello", attributes: [.foregroundColor: UIColor.red])
 player.setText(attr, forKey: "nickname")
+
+// 段落样式控制水平对齐；垂直居中按素材位单独启用，默认仍为 .top
+let paragraph = NSMutableParagraphStyle()
+paragraph.alignment = .center
+let centeredText = NSAttributedString(string: "8742593", attributes: [
+    .font: UIFont.systemFont(ofSize: 20),
+    .paragraphStyle: paragraph
+])
+player.setText(centeredText, forKey: "sTxt1", verticalAlignment: .center)
 
 // 隐藏元素
 player.setHidden(true, forKey: "background")

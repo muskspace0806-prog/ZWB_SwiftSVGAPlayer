@@ -5,6 +5,12 @@ import UIKit
 /// 动态绘制回调类型
 public typealias SVGADrawingBlock = (_ context: CGContext, _ frame: CGRect, _ frameIndex: Int) -> Void
 
+/// 动态文字在 SVGA 素材位内的垂直对齐方式。
+public enum SVGATextVerticalAlignment: Equatable {
+    case top
+    case center
+}
+
 /// 动态图片内容模式
 public enum SVGADynamicImageContentMode {
     /// 等比完整显示
@@ -61,7 +67,7 @@ public enum SVGADynamicItem {
     /// 替换为远程图片 URL（异步加载）
     case imageURL(URL)
     /// 替换为富文本
-    case text(NSAttributedString)
+    case text(NSAttributedString, verticalAlignment: SVGATextVerticalAlignment)
     /// 隐藏该元素
     case hidden
     /// 自定义绘制

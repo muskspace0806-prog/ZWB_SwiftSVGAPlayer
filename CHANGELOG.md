@@ -2,11 +2,22 @@
 
 ## [Unreleased]
 
+## [1.0.16] - 2026-12-02
+
+### 新增
+- `setText(_:forKey:verticalAlignment:)` 增加通用垂直对齐参数，支持 `.top` / `.center`；默认 `.top`，保持已有调用的排版位置
+
 ### 修复
+- 动态富文本的段落水平对齐同步到 `CATextLayer.alignmentMode`，使 `.center`、`.right` 等设置在 SVGA 素材位内生效
+- 垂直居中根据文字实际排版高度计算顶部留白，保持素材位自身的位置和动画变换
 - 清理 3 个编译警告，使 `pod trunk push` 不再需要 `--allow-warnings`：
   - `ZWB_Svga.pb.swift` 中 `withUnsafeMutableBytes(of:_:)` 的返回值未被使用
   - `ZWB_SVGABinaryDecoder.swift` 与 `ZWB_SVGAPathParser.swift` 中 `var t` 从未被修改，改为 `let t`
 - 顺带移除两处无实际作用的 `_ = t` 语句
+
+### 文档与发布
+- README / README_EN 更新 CocoaPods 与 SPM 安装版本及动态文字对齐示例
+- CocoaPods 版本升级到 `1.0.16`；SPM 通过 Git tag `1.0.16` 分发
 
 ## [1.0.15] - 2026-09-22
 

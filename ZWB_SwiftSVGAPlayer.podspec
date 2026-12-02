@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'ZWB_SwiftSVGAPlayer'
-  s.version          = '1.0.15'
+  s.version          = '1.0.16'
   s.summary          = 'A Swift-based SVGA animation player for iOS 13+'
   s.description      = <<-DESC
     SwiftSVGAPlayer is a Swift-based implementation of an SVGA animation player.

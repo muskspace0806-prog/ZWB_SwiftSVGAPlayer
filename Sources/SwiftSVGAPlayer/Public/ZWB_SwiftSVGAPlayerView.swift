@@ -521,8 +521,10 @@ public final class SwiftSVGAPlayerView: UIView {
         }
     }
 
-    public func setText(_ text: NSAttributedString?, forKey key: String) {
-        renderLayer.setDynamicItem(text.map { .text($0) }, forKey: key)
+    /// 替换动态文字，可按素材位选择垂直对齐；默认保持原有顶部对齐。
+    public func setText(_ text: NSAttributedString?, forKey key: String,
+                        verticalAlignment: SVGATextVerticalAlignment = .top) {
+        renderLayer.setDynamicItem(text.map { .text($0, verticalAlignment: verticalAlignment) }, forKey: key)
     }
 
     public func setHidden(_ hidden: Bool, forKey key: String) {
